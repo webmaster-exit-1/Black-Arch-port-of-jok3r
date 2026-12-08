@@ -35,7 +35,7 @@ RUN echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> /root/.bashrc && \
     echo 'export LANG="en_US.UTF-8"' >> /root/.bashrc && \
     echo 'export LANGUAGE="en_US:en"' >> /root/.bashrc && \
     echo 'export PS1="\[$(tput bold)\]\[$(tput setaf 2)\]\u@jok3r-docker:\[$(tput setaf 4)\]\w\\$\[$(tput sgr0)\]\[$(tput sgr0)\] "' >> /root/.bashrc && \
-    echo "gem: --no-rdoc --no-ri" >> /root/.gemrc && \
+    echo "gem: --no-document" >> /root/.gemrc && \
     echo 'jok3r() { python3 ~/jok3r/jok3r.py "$@"; }' >> /root/.bashrc && \
     git clone https://github.com/koutto/jok3r.git
 
