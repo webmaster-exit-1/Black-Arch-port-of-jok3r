@@ -153,6 +153,21 @@ Architecture
 ============
 Installation
 ============
+
+.. note::
+
+   **Prerequisite (bare-metal / VM install): enable the BlackArch repository first.**
+   This Arch/BlackArch fork installs most of its tools straight from the ``[blackarch]``
+   pacman repository (``pacman -S <tool>``). That repository is **not** enabled by default
+   on Arch Linux, so you must add it yourself **before** running ``./install-all.sh`` /
+   ``install-dependencies.sh``, by following the official BlackArch documentation
+   ("Installing on top of ArchLinux"): https://www.blackarch.org/downloads.html
+
+   You do **not** need an AUR helper (``yay``/``paru``): the BlackArch repo is a normal
+   pacman repository, so once it is added, plain ``pacman -S <pkg>`` works. ``install-dependencies.sh``
+   will **stop with instructions** (it will not add the repo for you) if ``[blackarch]`` is
+   missing from ``/etc/pacman.conf``.
+
 **IMPORTANT: The recommended way to use Jok3r is by pulling the Docker Image so you will not have 
 to worry about dependencies issues and installing the various hacking tools of the toolbox.
 Everything is tested from the Docker container available on Docker Hub !**
