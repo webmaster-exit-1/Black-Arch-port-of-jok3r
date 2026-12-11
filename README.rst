@@ -10,10 +10,6 @@
    Jok3r v3 beta
    <br>
 
-.. image:: https://img.shields.io/badge/python-3.6-blue.svg
-    :target: https://www.python.org/downloads/release/python-366/
-    :alt: Python 3.6
-
 .. image:: https://github.com/webmaster-exit-1/Black-Arch-port-of-jok3r/actions/workflows/test-tools.yml/badge.svg
     :target: https://github.com/webmaster-exit-1/Black-Arch-port-of-jok3r/actions/workflows/test-tools.yml
     :alt: Tools Installation Test
