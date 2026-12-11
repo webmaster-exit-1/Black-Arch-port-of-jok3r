@@ -18,17 +18,6 @@
     :target: https://github.com/webmaster-exit-1/Black-Arch-port-of-jok3r/actions/workflows/test-tools.yml
     :alt: Tools Installation Test
 
-.. image:: https://readthedocs.org/projects/jok3r/badge/?version=latest
-   :target: https://jok3r.readthedocs.io/en/latest/
-   :alt: Documentation ReadTheDocs
-
-.. image:: https://img.shields.io/microbadger/image-size/koutto/jok3r.svg
-    :target: https://hub.docker.com/r/koutto/jok3r/
-    :alt: Docker Size
-
-.. image:: https://img.shields.io/docker/cloud/build/koutto/jok3r.svg
-    :alt: Docker Build Status
-
 .. raw:: html
 
    </h1>
