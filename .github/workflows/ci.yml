@@ -1,0 +1,78 @@
+name: CI (config + syntax)
+
+# Lightweight validation inside BlackArch. Full toolbox install/check stays in test-tools.yml.
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    container:
+      image: blackarchlinux/blackarch:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Refresh keyring and system
+        run: |
+          pacman -Sy --noconfirm archlinux-keyring
+          pacman -Syu --noconfirm
+
+      - name: Install Python and git
+        run: |
+          pacman -S --noconfirm python python-pip git
+
+      - name: Install minimal Python deps for config load
+        run: |
+          # Settings/toolbox import needs the same deps as runtime smoke
+          pip install --break-system-packages -r requirements.txt
+
+      - name: Python syntax check (py_compile)
+        run: |
+          python3 -m py_compile jok3r.py
+          python3 - <<'PY'
+          import compileall
+          import sys
+          ok = compileall.compile_dir('lib', quiet=1, force=True)
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: Parse settings via Jok3r Settings loader
+        run: |
+          python3 - <<'PY'
+          """Smoke-load all settings/*.conf through Jok3r's own Settings class.
+          Catches configparser interpolation bugs (e.g. unescaped %) and syntax errors.
+          """
+          import sys
+          from lib.core.Settings import Settings
+          from lib.core.Exceptions import SettingsException
+
+          try:
+              s = Settings()
+          except SettingsException as e:
+              print(f'Settings load failed: {e}', file=sys.stderr)
+              sys.exit(1)
+          except Exception as e:
+              print(f'Unexpected error loading Settings: {type(e).__name__}: {e}', file=sys.stderr)
+              sys.exit(1)
+
+          n_tools = len(s.toolbox) if s.toolbox is not None else 0
+          n_services = len(s.services) if s.services is not None else 0
+          print(f'OK: Settings loaded ({n_tools} tools, {n_services} services)')
+          PY
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "## CI validation" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Container: \`blackarchlinux/blackarch:latest\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Checks: \`py_compile\` on jok3r.py + lib/, Settings config parse" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Full toolbox install remains in \`test-tools.yml\`" >> "$GITHUB_STEP_SUMMARY"

@@ -27,13 +27,13 @@ These tools have been verified to install and function correctly:
 - ✅ **sqlmap** - SQL injection tool
 - ✅ **xsser** - XSS detection tool
 - ✅ **commix** - Command injection tool
-- ✅ **jexboss** - JBoss vulnerability scanner
-- ✅ **struts-pwn** - Apache Struts exploitation
+- ✅ **nuclei** - Template-based vuln scanner (JBoss/vBulletin/etc.)
 - ✅ **webhandler** - Web shell handler
 
 ### Java/JMX Tools
-- ✅ **barmie** - Java RMI enumeration (fixed with direct download)
-- ✅ **jmxbf** - JMX authentication brute-force (HTTPS URL)
+- ✅ **remote-method-guesser (rmg)** - Java RMI enumeration (replaced barmie)
+- ✅ **beanshooter** - JMX enum/brute/Tomcat dumps (replaced jmxbf/jmxploit)
+- ✅ **ysoserial** - Java deserialization payload generator
 
 ### SMB/Windows Tools
 - ✅ **netexec** - Modern SMB/LDAP/WinRM enumeration (replaced nullinux & smbmap)
@@ -98,11 +98,20 @@ These tools have syntax warnings in their own external codebases that we cannot 
 
 ## Tools Replaced with Modern Alternatives
 
-### Replaced (4)
+### Earlier cleanup replacements
 - **dirsearch** → **feroxbuster** (Rust-based, more stable, actively maintained in 2026)
 - **wfuzz** → **ffuf** (Go-based, "still the king" of web fuzzing in 2026)
 - **nullinux** → **netexec** (modern successor to archived CrackMapExec)
 - **smbmap** → **netexec** (same replacement, broader functionality)
+
+### Modernize-tools replacements (removed legacy one-offs)
+- **jexboss** → Metasploit JBoss modules + Nuclei templates
+- **jmxbf / jmxploit** → **beanshooter**
+- **vbscan** → Nuclei (`-tags vbulletin`) + generic CMS recon
+- **optionsbleed** → dropped (single 2017 CVE; covered via Nuclei/nmap where relevant)
+- **struts-pwn** (CVE-2017-5638 / 9805 / 11776) → Metasploit Struts2 modules
+- **barmie** → **remote-method-guesser (rmg)**
+- **jqshell** → Metasploit `jquery_file_upload` + Nuclei detect
 
 ---
 
@@ -201,11 +210,10 @@ The following check sections were disabled in service configs because they refer
 - Implementation in `lib/core/Tool.py::__log_to_install_file()`
 
 ### 2. Fixed Fragile Installations
-Replaced dynamic GitHub release scraping with version-pinned direct URLs:
-- **barmie**: Direct v1.01 JAR download
+Replaced dynamic GitHub release scraping with version-pinned direct URLs where needed:
 - **magescan**: Direct v1.12.9 PHAR download
-- **jmxbf**: HTTPS Apache archive (was insecure HTTP)
 - **snmp-check**: HTTPS Kali GitLab (was insecure HTTP)
+- Historical note: earlier pins for **barmie** / **jmxbf** were later superseded — those tools were removed and replaced by **rmg** and **beanshooter**
 
 ### 3. Fixed All Core Syntax Errors
 Applied raw strings to regex patterns in 51 Jok3r core files:
@@ -229,7 +237,7 @@ Applied raw strings to regex patterns in 51 Jok3r core files:
 
 ### For Users
 1. **Use the working tools** - Focus on the 72 working tools listed above
-2. **Modern alternatives** - feroxbuster, ffuf, and netexec are better than their predecessors
+2. **Modern alternatives** - feroxbuster, ffuf, netexec, nuclei, beanshooter, and rmg replace older tools
 3. **Check logs** - `settings/_install.log` shows installation status
 4. **Change Metasploit password** - Default is msf/msf_password
 
@@ -253,7 +261,7 @@ Tools to watch when upgrading Python:
 - **Total Tools in Toolbox**: ~100
 - **Working Tools**: ~72 (72%)
 - **Disabled Tools**: 28 (28%)
-- **Tools Replaced**: 4
+- **Tools Replaced**: 4 earlier + 7 modernize-tools removals (see list above)
 - **Core Files Fixed**: 51
 - **Check Sections Disabled**: 57
 - **Attack Profile Updates**: 14
@@ -263,7 +271,7 @@ Tools to watch when upgrading Python:
 ## Security Notes
 
 1. **Default Credentials**: Metasploit uses default credentials (msf/msf_password) - change in production
-2. **HTTPS Upgrades**: jmxbf and snmp-check now use HTTPS for secure downloads
+2. **HTTPS Upgrades**: snmp-check (and other install URLs) use HTTPS for secure downloads
 3. **No New Vulnerabilities**: CodeQL scan passed with no new security issues
 
 ---
@@ -273,7 +281,7 @@ Tools to watch when upgrading Python:
 For issues with specific tools:
 - Check `settings/_install.log` for installation errors
 - Verify tool is not in the disabled list above
-- Use modern alternatives when available (feroxbuster > dirsearch, ffuf > wfuzz, netexec > nullinux/smbmap)
+- Use modern alternatives when available (feroxbuster > dirsearch, ffuf > wfuzz, netexec > nullinux/smbmap, nuclei/beanshooter/rmg for legacy one-offs)
 
 For Python compatibility issues:
 - This toolbox is tested on Python 3.14

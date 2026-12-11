@@ -30,8 +30,6 @@ Not done yet:
 
 * davscan
 * wpseku 
-* vbscan
-* barmie
 * snmpwn
 
 
