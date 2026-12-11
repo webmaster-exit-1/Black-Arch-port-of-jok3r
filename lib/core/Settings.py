@@ -297,7 +297,7 @@ class Settings:
                     m2 = re.match(r'ruby-(?P<version>[0-9](\.[0-9])*)', tool_config[opt])
                     if m1:
                         tool_config[opt] = 'ruby-{version}'.format(
-                            version=m.group('version'))
+                            version=m1.group('version'))
                     elif not m2:
                         logger.warning('{prefix} Invalid Ruby virtualenv, must be: ' \
                             'virtualenv = ruby-<version>. Tool is skipped'.format(

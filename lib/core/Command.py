@@ -188,17 +188,22 @@ class Command:
                     name=tool.name)
 
             elif tool.virtualenv.startswith('ruby'):
-                if self.cmdtype == CmdType.INSTALL:
-                    venv = 'source /usr/local/rvm/scripts/rvm; rvm use {ruby}; ' \
-                        'rvm gemset create {name}; '.format(
-                            ruby=tool.virtualenv,
-                            name=tool.name)
-                    venv += 'rvm gemset use {name}; '.format(name=tool.name)
-                else:
-                    venv = 'source /usr/local/rvm/scripts/rvm; rvm use {ruby}; ' \
-                        'rvm gemset use {name}; '.format(
-                            ruby=tool.virtualenv,
-                            name=tool.name)
+                # Ruby is managed with rbenv (RVM is no longer supported).
+                # "ruby-3.2" selects the newest installed rbenv version matching 3.2.
+                # Per-tool gem isolation (replacement for RVM gemsets) is obtained by
+                # using a dedicated GEM_HOME for each tool.
+                ruby_version = tool.virtualenv[len('ruby-'):]
+                gem_home = '{path}/{name}-gems'.format(
+                    path=VIRTUALENVS_DIR, name=tool.name)
+                venv = 'export PATH="$HOME/.rbenv/bin:$HOME/.rbenv/shims:$PATH"; ' \
+                    'eval "$(rbenv init - bash)"; ' \
+                    'export RBENV_VERSION=$(rbenv versions --bare | ' \
+                    'grep "^{version}" | sort -V | tail -n 1); ' \
+                    'export GEM_HOME="{gem_home}"; ' \
+                    'export GEM_PATH="{gem_home}"; ' \
+                    'export PATH="{gem_home}/bin:$PATH"; '.format(
+                        version=ruby_version,
+                        gem_home=gem_home)
 
         # Move to the tool directory
         cd = ''

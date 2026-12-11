@@ -73,18 +73,13 @@ SERVICES TO ADD
 
 
 
-rvm list
-rvm use ruby-2.4
-rvm gemset create ww
+rbenv versions
+rbenv install 3.2.0
+rbenv local 3.2.0     # writes .ruby-version in the current (tool) directory
 
-rvm gemset list
-rvm gemset delete whatweb-test --force
+bundle install        # gems for a tool (jok3r uses GEM_HOME=toolbox/virtualenvs/<tool>-gems
+                      # for "virtualenv = ruby-<version>" tools)
 
-rvm use ruby-2.4@ww
-or
-rvm use ruby-2.4
-rvm gemset use ww
-
-rvm current # show current env
+rbenv version         # show current env
 ruby -v
 http://masnun.com/2012/01/28/fetching-changed-files-diff-between-two-git-commits-in-python.html

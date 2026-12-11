@@ -129,20 +129,33 @@ class Tool:
             else:
                 logger.warning('Unable to delete Virtualenv directory')
 
-        if self.virtualenv.startswith('ruby'):
-            logger.info('Delete RVM environment ({ruby}@{name})...'.format(
-                ruby=self.virtualenv,
-                name=self.name))
-            cmd = 'source /usr/local/rvm/scripts/rvm; rvm use {ruby} && ' \
-                'rvm gemset delete {name} --force'.format(
-                    ruby=self.virtualenv,
-                    name=self.name)
-            returncode, _ = ProcessLauncher(cmd).start()
-
-            if returncode == 0:
-                logger.success('RVM environment deleted with success')
+        # Remove rbenv-related leftovers (RVM is no longer used)
+        ruby_gems_dir = '{}/{}-gems'.format(VIRTUALENVS_DIR, self.name)
+        if FileUtils.is_dir(ruby_gems_dir):
+            if FileUtils.remove_directory(ruby_gems_dir):
+                logger.success('rbenv gems directory deleted')
             else:
-                logger.warning('Unable to delete RVM environment')
+                logger.warning('Unable to delete rbenv gems directory')
+
+        # Tools installed with "rbenv local <version>" + bundler may leave files inside
+        # the tool directory if it was not removed above
+        if self.tool_dir and FileUtils.is_dir(self.tool_dir):
+            ruby_version_file = '{}/.ruby-version'.format(self.tool_dir)
+            if FileUtils.is_file(ruby_version_file):
+                try:
+                    os.remove(ruby_version_file)
+                    logger.success('rbenv .ruby-version file deleted')
+                except OSError:
+                    logger.warning('Unable to delete rbenv .ruby-version file')
+            for leftover in ('vendor/bundle', '.bundle'):
+                leftover_dir = '{}/{}'.format(self.tool_dir, leftover)
+                if FileUtils.is_dir(leftover_dir):
+                    if FileUtils.remove_directory(leftover_dir):
+                        logger.success('Bundler directory "{}" deleted'.format(
+                            leftover))
+                    else:
+                        logger.warning('Unable to delete bundler directory "{}"'.format(
+                            leftover))
 
         # Make sure "installed" option in config file is set to False
         if settings.change_installed_status(self.target_service, 

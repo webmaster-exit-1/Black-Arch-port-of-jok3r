@@ -59,21 +59,34 @@ echo
 echo
 
 # -----------------------------------------------------------------------------
-# Initialize BlackArch repository if not already configured
+# Require the BlackArch repository to be configured FIRST (do not add it for you)
+#
+# Most of this toolbox installs tools straight from the [blackarch] pacman repository
+# (e.g. `pacman -S <tool>`). That repository is NOT enabled by default on Arch. You must
+# add it yourself, as root, by following the official BlackArch instructions
+# ("Installing on top of ArchLinux"): https://www.blackarch.org/downloads.html
+#
+# NOTE: AUR helpers (yay/paru) are NOT required. The BlackArch repo is a regular pacman
+#       repository, so once strap.sh has added it, plain `pacman -S <pkg>` installs the
+#       tools - no AUR helper needed. This script intentionally does NOT run strap.sh for
+#       you: enabling a third-party repo is left as an explicit admin decision.
 
 if [[ ! $(grep "\[blackarch\]" /etc/pacman.conf 2>/dev/null) ]]; then
-    print_blue "[~] Add BlackArch repository (not found in /etc/pacman.conf)"
-    cd /tmp/
-    curl -O https://blackarch.org/strap.sh
-    chmod +x strap.sh
-    ./strap.sh
-    rm -f strap.sh
-    if [ $? -eq 0 ]; then
-        print_green "[+] BlackArch repository added with success"
-    else
-        print_red "[!] Error occured while adding BlackArch repository"
-        exit 0
-    fi
+    print_red "[!] BlackArch repository is NOT configured in /etc/pacman.conf"
+    echo
+    print_yellow "    This toolbox installs most tools from the [blackarch] pacman repository."
+    print_yellow "    Please add it FIRST by following the official BlackArch documentation:"
+    print_yellow "        https://www.blackarch.org/downloads.html  (\"Installing on top of ArchLinux\")"
+    echo
+    print_yellow "    In short (verify the SHA1 shown on the official page before running):"
+    print_yellow "        curl -O https://blackarch.org/strap.sh"
+    print_yellow "        # verify SHA1 as per the official docs, then:"
+    print_yellow "        chmod +x strap.sh && sudo ./strap.sh"
+    print_yellow "        sudo pacman -Syu"
+    echo
+    print_yellow "    AUR helpers (yay/paru) are NOT required - plain pacman works once the repo is added."
+    print_red "[!] Aborting. Re-run this script after the [blackarch] repository is configured."
+    exit 1
 else
     print_green "[+] BlackArch repository already configured"
 fi

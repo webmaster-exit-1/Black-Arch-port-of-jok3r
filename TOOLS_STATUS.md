@@ -77,7 +77,7 @@ These tools have syntax warnings in their own external codebases that we cannot 
 
 ### Installation Failures (14)
 - ❌ **twiddle** - Requires multi-GB WildFly/JBoss installation with modules
-- ❌ **fingerprinter** - RVM dependency issues
+- ❌ **fingerprinter** - Ruby dependency issues (formerly RVM; now rbenv)
 - ❌ **jndiat** - Maven build failures
 - ❌ **cloudmare** - Python 2 beautifulsoup dependency
 - ❌ **clusterd** - Python 2 print syntax
