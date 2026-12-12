@@ -42,7 +42,7 @@ HTTP
 
     - [ ] CVE-2017-7504 - https://github.com/vulhub/vulhub/tree/master/jboss/CVE-2017-7504
     - [ ] CVE-2017-12149 - https://github.com/vulhub/vulhub/tree/master/jboss/CVE-2017-12149
-    - [ ] JBoss JMXInvokerServlet (jexboss)
+    - [ ] JBoss JMXInvokerServlet (Metasploit jboss modules / Nuclei)
 
 - Weblogic:
 

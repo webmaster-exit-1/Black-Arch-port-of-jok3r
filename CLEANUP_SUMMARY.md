@@ -90,7 +90,8 @@ Replaced:    4 tools (with better alternatives)
 - **feroxbuster** (replaced dirsearch)
 - **ffuf** (replaced wfuzz)
 - sqlmap, xsser, commix
-- jexboss, struts-pwn
+- **nuclei** (JBoss/vBulletin/generic web CVE templates)
+- Metasploit modules for Struts2 / JBoss paths formerly covered by one-off PoCs
 
 **SMB/Windows:**
 - **netexec** (replaced nullinux & smbmap)
@@ -104,7 +105,9 @@ Replaced:    4 tools (with better alternatives)
 - snmp-check, testssl.sh
 
 **Java/JMX:**
-- barmie, jmxbf
+- **remote-method-guesser (rmg)** (replaced barmie)
+- **beanshooter** (replaced jmxbf/jmxploit)
+- ysoserial
 
 **CMS:**
 - magescan
@@ -119,6 +122,13 @@ We upgraded to 2026 state-of-the-art tools:
 | wfuzz | **ffuf** | Go-based, "still the king" of fuzzing |
 | nullinux | **netexec** | Modern CrackMapExec successor |
 | smbmap | **netexec** | More comprehensive, better maintained |
+| jexboss | Metasploit JBoss + Nuclei | Maintained modules/templates vs abandoned PoC |
+| jmxbf / jmxploit | **beanshooter** | Active JMX enum/brute tooling |
+| vbscan | Nuclei | Template coverage instead of dead scanner |
+| optionsbleed | dropped (Nuclei/nmap) | Single 2017 CVE; not worth a dedicated tool |
+| struts-pwn | Metasploit Struts2 | Framework modules replace one-off scripts |
+| barmie | **rmg** | Modern RMI enumeration |
+| jqshell | Metasploit + Nuclei | CVE-2018-9206 via maintained modules |
 
 ---
 

@@ -136,15 +136,13 @@ For example, here are the settings of two checks as defined inside ``settings/ht
 
 .. code-block:: text
 
-    [check_jboss-deploy-shell]
-    name        = jboss-deploy-shell
-    category    = exploit
-    description = Try to deploy shell on JBoss server (jmx-console, web-console, admin-console, JMXInvokerServlet)
-    tool        = jexboss
-    command_1   = python2.7 jexboss.py --auto-exploit --jboss -u [URL] --cmd whoami
-    context_1   = { 'server': 'jboss', 'auth_status': NO_AUTH, 'auth_type': 'jboss' }
-    command_2   = python2.7 jexboss.py --auto-exploit --jboss -u [URL] --jboss-login '[USERNAME]:[PASSWORD]' --cmd whoami
-    context_2   = { 'server': 'jboss', 'auth_status': POST_AUTH, 'auth_type': 'jboss' }
+    [check_jboss-vulnscan-multi]
+    name        = jboss-vulnscan-multi
+    category    = vulnscan
+    description = Scan JBoss application server for multiple vulnerabilities
+    tool        = metasploit
+    command_1   = sudo msfconsole -q -x "use auxiliary/scanner/http/jboss_vulnscan; set RHOSTS [HOST]; set RHOST [IP]; set RPORT [PORT]; [HTTPS true="set SSL true"]; set VERBOSE true; run; exit"
+    context_1   = { 'web-appserver': 'JBoss' }
 
     [check_web-path-bruteforce-targeted]
     name        = web-path-bruteforce-targeted
@@ -250,16 +248,14 @@ Here is an example for a command in a security check against *HTTP*:
 
 .. code-block:: text
 
-    command_2   = python2.7 jexboss.py --auto-exploit --jboss -u [URL] --jboss-login '[USERNAME]:[PASSWORD]' --cmd whoami
-    context_2   = { 'server': 'jboss', 'auth_status': POST_AUTH, 'auth_type': 'jboss' }
+    command_1   = sudo msfconsole -q -x "use auxiliary/scanner/http/jboss_vulnscan; set RHOSTS [HOST]; set RHOST [IP]; set RPORT [PORT]; [HTTPS true="set SSL true"]; set VERBOSE true; run; exit"
+    context_1   = { 'web-appserver': 'JBoss' }
 
-The value of "context_2" means that "command_2" must be run **if and only if the following 
+The value of "context_1" means that "command_1" must be run **if and only if the following 
 conditions are met**:
 
-* The context-specific option ``server == 'jboss'``, i.e. the target *HTTP* service is using
-  *JBoss* server.
-* Valid credentials for *JBoss* on the targeted service are present in the credentials store in
-  the database.
+* The context-specific product/option indicates a *JBoss* application server
+  (``web-appserver == 'JBoss'``).
 
 More generally, **conditions that can be defined in context are**:
 

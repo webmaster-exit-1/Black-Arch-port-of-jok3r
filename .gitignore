@@ -31,3 +31,10 @@ apikeys.py
 
 # Junk files
 shodan
+
+# Reporter harness / local HTML smoke reports
+jok3r-report-*/
+tests/last_report_path.txt
+
+# Generated Sphinx HTML
+doc/_build/
