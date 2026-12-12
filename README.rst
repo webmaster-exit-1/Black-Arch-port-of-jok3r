@@ -203,6 +203,26 @@ Notes:
         sudo docker exec -it jok3r-container bash
 
 
+5. **Build your own image from this repository (BlackArch Dockerfile):**
+
+The root ``Dockerfile`` is based on ``blackarchlinux/blackarch:latest`` (the same image as the CI workflow), so the ``[blackarch]`` repository is already enabled and ``strap.sh`` is not run. It installs Jok3r's Python requirements but **not** the toolbox.
+
+    .. code-block:: console
+
+        git clone https://github.com/webmaster-exit-1/Black-Arch-port-of-jok3r.git
+        cd Black-Arch-port-of-jok3r
+        sudo docker build -t jok3r-blackarch .
+        sudo docker run --rm -it jok3r-blackarch -h
+
+To also install the full toolbox at build time (large image, long build):
+
+    .. code-block:: console
+
+        sudo docker build --build-arg INSTALL_TOOLBOX=true -t jok3r-blackarch .
+
+Or install it later inside a running container with ``python3 jok3r.py toolbox --install-all --auto``.
+
+
 ============
 Update
 ============
