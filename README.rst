@@ -10,9 +10,9 @@
    Jok3r v3 beta
    <br>
 
-.. image:: https://github.com/webmaster-exit-1/Black-Arch-port-of-jok3r/actions/workflows/test-tools.yml/badge.svg
-    :target: https://github.com/webmaster-exit-1/Black-Arch-port-of-jok3r/actions/workflows/test-tools.yml
-    :alt: Tools Installation Test
+.. image:: https://github.com/webmaster-exit-1/Black-Arch-port-of-jok3r/actions/workflows/ci.yml/badge.svg
+    :target: https://github.com/webmaster-exit-1/Black-Arch-port-of-jok3r/actions/workflows/ci.yml
+    :alt: config + syntax
 
 .. raw:: html
 
