@@ -1,0 +1,29 @@
+# VCS / CI / editor metadata
+.git
+.gitignore
+.github
+.vscode
+
+# Python bytecode / build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+doc/_build/
+
+# Local state that must not leak into the image
+local.db
+.dbhistory
+apikeys.py
+reports/
+jok3r-report-*/
+tests/last_report_path.txt
+toolbox/*
+settings/_install_status.conf
+settings/_install.log
+geckodriver.log
+
+# Docker files themselves
+Dockerfile
+.dockerignore
